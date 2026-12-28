@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { site, nav, more, highlights, categories, quickLinks, faqs, social, contactEmail, officialUrl, aliases, pages } from "../data/site";
+import { linkFor } from "../data/topics";
 
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const hrefFor = (t) => {
   if (t === "Home") return "#";
+  if (linkFor(t)) return linkFor(t);
   const a = aliases[t] ?? t;
   if (categories[a]) return "#" + slug(a);
   if (pages[a] || a in social) return "#v=" + encodeURIComponent(a);

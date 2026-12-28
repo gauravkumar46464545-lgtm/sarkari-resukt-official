@@ -80,3 +80,6 @@ export const pages = {
   "Privacy Policy": "This website has no sign-up form and does not ask for personal details. External websites follow their own policies.",
   Disclaimer: "This is not an official government website. Verify every detail on the recruiting body's website.",
 };
+
+// Popup ke bajaye Latest Jobs box par le jaata hai
+aliases["Online Form Filling"] = "Latest Jobs";
