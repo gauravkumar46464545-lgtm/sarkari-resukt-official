@@ -2,7 +2,14 @@
 import { useEffect, useState } from "react";
 import { site, nav, more, highlights, categories, quickLinks, faqs, social, contactEmail, officialUrl, aliases, pages } from "../data/site";
 
-const hrefFor = (t) => (t === "Home" ? "#" : "#v=" + encodeURIComponent(aliases[t] ?? t));
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const hrefFor = (t) => {
+  if (t === "Home") return "#";
+  const a = aliases[t] ?? t;
+  if (categories[a]) return "#" + slug(a);
+  if (pages[a] || a in social) return "#v=" + encodeURIComponent(a);
+  return officialUrl(a);
+};
 const socialFor = (s) => (social[s] ? { href: social[s], target: "_blank", rel: "noopener noreferrer" } : { href: hrefFor(s) });
 const link = "text-link underline text-left hover:text-head";
 const pill = "inline-block rounded-full bg-btn px-4 py-1 text-sm font-bold text-white";
@@ -35,9 +42,7 @@ function Modal({ view, open, close }) {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [close]);
-  const list = categories[view];
-  const info = pages[view] ?? (view in social ? `The ${view} link has not been added yet.` : null);
-  const posts = view.match(/\(([\d,]+) Posts\)/)?.[1] ?? "See notification";
+  const info = pages[view] ?? `The ${view} link has not been added yet.`;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={close}>
       <div role="dialog" aria-modal="true" aria-label={view} onClick={(e) => e.stopPropagation()} className="max-h-[85vh] w-full max-w-lg overflow-y-auto border-2 border-head bg-white">
@@ -45,18 +50,7 @@ function Modal({ view, open, close }) {
           <span>{view}</span><button autoFocus onClick={close} aria-label="Close" className="text-2xl">×</button>
         </div>
         <div className="p-4">
-          {list ? (
-            <ul className="list-disc space-y-2 pl-5">{list.map((t) => <li key={t}><a href={hrefFor(t)} className={link}>{t}</a></li>)}</ul>
-          ) : info ? (
             <p className="text-sm leading-6">{info}{view === "Contact Us" && contactEmail && <a className={link} href={`mailto:${contactEmail}`}> {contactEmail}</a>}</p>
-          ) : (
-            <>
-              <p className="mb-2 text-sm">Total vacancies: <b>{posts}</b></p>
-              <p className="mb-3 text-sm text-gray-600">Check dates, eligibility and the notification on the official website.</p>
-              <a href={officialUrl(view)} target="_blank" rel="noopener noreferrer" className={pill}>Open official website ↗</a>
-              <p className="mt-2 break-all text-xs text-gray-500">{officialUrl(view)}</p>
-            </>
-          )}
         </div>
       </div>
     </div>
@@ -72,7 +66,8 @@ export default function Portal() {
   useEffect(() => {
     const read = () => {
       const h = window.location.hash;
-      setView(h.startsWith("#v=") ? decodeURIComponent(h.slice(3)) : null);
+      const v = h.startsWith("#v=") ? decodeURIComponent(h.slice(3)) : "";
+      setView(pages[v] || v in social ? v : null);
       setMenu(false); setDrop(false);
     };
     read();
@@ -89,7 +84,7 @@ export default function Portal() {
         <p className="mt-1 text-lg">{site.domain}</p>
       </header>
 
-      <nav className="bg-navy text-white">
+      <nav onClick={(e) => { if (e.target.closest("a")) { setMenu(false); setDrop(false); } }} className="bg-navy text-white">
         <div className="flex items-start justify-between">
           <button className="px-4 py-2 text-xl md:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
           <div className="hidden flex-wrap md:flex">
@@ -128,7 +123,7 @@ export default function Portal() {
           {Object.entries(categories).map(([name, list]) => {
             const shown = list.filter((t) => t.toLowerCase().includes(q.trim().toLowerCase()));
             return (
-              <section key={name} className="flex flex-col border border-head">
+              <section key={name} id={slug(name)} className="flex flex-col border border-head">
                 <h2 className="bg-head py-2 text-center text-lg font-bold text-white">{name}</h2>
                 <ul className="flex-1 list-disc space-y-1 py-2 pl-7 pr-2 text-sm">
                   {shown.map((t) => <li key={t}><a href={hrefFor(t)} className={link}>{t}</a></li>)}
