@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --color-brand:#b80000; --color-head:#a50000; --color-navy:#000066; --color-link:#0000ee; --color-btn:#1a73e8; }
+body { background:#fff; color:#111; font-family:Arial,Inter,system-ui,sans-serif; }
+a, button { cursor:pointer; }
+:focus-visible { outline:3px solid #ffb000; outline-offset:2px; }
