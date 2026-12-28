@@ -49,7 +49,7 @@ export const direct = {};
 const sites = [
   [/UPSSSC/i, "upsssc.gov.in"], [/SSC (CGL|CHSL|MTS|GD)|Result SSC|SSC Exam/i, "ssc.gov.in"],
   [/UPSC/i, "upsc.gov.in"], [/IBPS|Bank Result/i, "www.ibps.in"], [/SBI/i, "sbi.co.in/web/careers"],
-  [/RRB|Railway/i, "www.rrbcdg.gov.in"], [/Bihar Police/i, "csbc.bihar.gov.in"],
+  [/RRB|Railway/i, "www.rrbapply.gov.in"], [/Bihar Police/i, "csbc.bihar.gov.in"],
   [/UP Police (Constable|SI)/i, "uppbpb.gov.in"], [/UP Police|Police/i, "uppolice.gov.in"],
   [/UPTET/i, "upessc.up.gov.in"], [/CTET/i, "ctet.nic.in"], [/UGC NET/i, "ugcnet.nta.nic.in"],
   [/CSIR/i, "csirnet.nta.nic.in"], [/Rajasthan/i, "rssb.rajasthan.gov.in"],
