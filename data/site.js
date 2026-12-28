@@ -1,7 +1,7 @@
 const l = (s) => s.split("|");
 const yr = (names, suffix) => l(names).map((n) => `${n} ${suffix}`);
 
-export const site = { name: "NAUKRI SUCHNA", domain: "NaukriSuchna.example" };
+export const site = { name: "SARKARI SUCHNA PORTAL", domain: "Independent Job Information Website" };
 export const nav = l("Home|Latest Job|Admit Card|Result|Admission|Syllabus|Answer Key");
 export const more = l("Documents|10th/ITI Jobs|Outsourcing Jobs");
 
